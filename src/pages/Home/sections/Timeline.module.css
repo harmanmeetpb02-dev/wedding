@@ -1,0 +1,182 @@
+.section {
+  background-color: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.timelineContainer {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 5rem;
+  align-items: flex-start;
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.verticalLine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background-color: rgba(43, 43, 43, 0.1);
+}
+
+.activeProgressLine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background-color: var(--color-gold);
+  transition: var(--transition-smooth);
+}
+
+.stepButton {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.stepNum {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: rgba(43, 43, 43, 0.4);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.stepBtnName {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--color-charcoal);
+  font-weight: 400;
+  line-height: 1.2;
+  transition: var(--transition-smooth);
+}
+
+.stepButtonActive .stepNum {
+  color: var(--color-gold);
+}
+
+.stepButtonActive .stepBtnName {
+  color: var(--color-gold);
+  transform: translateX(5px);
+}
+
+/* Detail Card Styling */
+.detailCard {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 4rem;
+  box-shadow: 0 10px 30px rgba(43, 43, 43, 0.02);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.detailTitle {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  color: var(--color-charcoal);
+}
+
+.detailTimeframe {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.detailDesc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-charcoal-light);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.checklistTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-charcoal);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.checklist {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--color-charcoal-light);
+  font-weight: 300;
+}
+
+.checkIcon {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+@media (max-width: 992px) {
+  .timelineContainer {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .stepsList {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-left: 0;
+    padding-bottom: 1rem;
+    gap: 2rem;
+  }
+  .verticalLine, .activeProgressLine {
+    display: none;
+  }
+  .stepButton {
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .stepButtonActive .stepBtnName {
+    transform: none;
+  }
+  .detailCard {
+    padding: 2.5rem 2rem;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+}

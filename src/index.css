@@ -1,0 +1,152 @@
+:root {
+  /* Premium Brand Color Palette */
+  --color-ivory: #FDF8F3;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #C59B27;
+  --color-rose: #F8E8E8;
+  --color-beige: #EFE6DD;
+  --color-charcoal: #2B2B2B;
+  --color-charcoal-light: #4A4A4A;
+  --color-white: #FFFFFF;
+  --color-border: #E8DFD5;
+  
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  /* Typography Scale */
+  --h1-size: 4.5rem;
+  --h2-size: 2.75rem;
+  --h3-size: 1.75rem;
+  --body-size: 1rem;
+  --body-large: 1.125rem;
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-hover);
+}
+
+/* Typography Rules */
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+p, span, li, button, input, textarea, select, .font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Section Spacing & Layout */
+section {
+  padding: 8rem 2rem;
+  position: relative;
+  background-color: var(--color-ivory);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Editorial Style Elements */
+.editorial-title {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.editorial-subtitle {
+  font-family: var(--font-serif);
+  color: var(--color-gold);
+  font-style: italic;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.editorial-heading {
+  font-size: var(--h2-size);
+  color: var(--color-charcoal);
+  letter-spacing: -0.01em;
+}
+
+.editorial-heading::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 1px;
+  background-color: var(--color-gold);
+  margin: 1.5rem auto 0 auto;
+}
+
+/* Swiper Pagination Styling Customization */
+.swiper-pagination-bullet-active {
+  background: var(--color-gold) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  :root {
+    --h1-size: 3.5rem;
+    --h2-size: 2.25rem;
+    --h3-size: 1.5rem;
+  }
+  section {
+    padding: 6rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --h1-size: 2.75rem;
+    --h2-size: 1.85rem;
+    --h3-size: 1.35rem;
+  }
+  section {
+    padding: 5rem 1rem;
+  }
+}

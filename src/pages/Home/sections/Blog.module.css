@@ -1,0 +1,128 @@
+.section {
+  background-color: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(43, 43, 43, 0.04);
+  border-color: var(--color-gold);
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.cardBody {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.category {
+  font-family: var(--font-serif);
+  color: var(--color-gold);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.readTime {
+  font-size: 0.75rem;
+  color: var(--color-charcoal-light);
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--color-charcoal);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.excerpt {
+  font-size: 0.88rem;
+  color: var(--color-charcoal-light);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  flex: 1;
+}
+
+.link {
+  color: var(--color-charcoal);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 0.25rem;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.card:hover .link {
+  color: var(--color-gold);
+  padding-left: 0.25rem;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+  .cardBody {
+    padding: 2rem 1.5rem;
+  }
+}
